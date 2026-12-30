@@ -1,0 +1,31 @@
+{
+  "expo": {
+    "name": "Loop Rental Kiosk",
+    "slug": "loop-phone-rental-kiosk",
+    "version": "1.0.5",
+    "orientation": "default",
+    "icon": "./assets/icon.png",
+    "userInterfaceStyle": "light",
+    "plugins": [
+      "./plugins/withInstalledApps",
+      "expo-video"
+    ],
+    "ios": {
+      "supportsTablet": true
+    },
+    "android": {
+      "versionCode": 23,
+      "adaptiveIcon": {
+        "backgroundColor": "#E6F4FE",
+        "foregroundImage": "./assets/android-icon-foreground.png",
+        "backgroundImage": "./assets/android-icon-background.png",
+        "monochromeImage": "./assets/android-icon-monochrome.png"
+      },
+      "predictiveBackGestureEnabled": false,
+      "package": "com.anonymous.loopphonerentalkiosk"
+    },
+    "web": {
+      "favicon": "./assets/favicon.png"
+    }
+  }
+}

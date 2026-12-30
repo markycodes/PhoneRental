@@ -1,0 +1,38 @@
+[functions.portal-profile]
+verify_jwt = true
+
+[functions.distributor-overview]
+verify_jwt = true
+
+[functions.admin-distributors]
+verify_jwt = true
+
+[functions.review-distributor]
+verify_jwt = true
+
+[functions.update-distributor-profile]
+verify_jwt = true
+
+[functions.public-distributors]
+verify_jwt = false
+
+[functions.activate-license]
+verify_jwt = false
+
+[functions.request-license]
+verify_jwt = true
+
+[functions.admin-license-requests]
+verify_jwt = true
+
+[functions.complete-license]
+verify_jwt = true
+
+[functions.ganap-license-catalog]
+verify_jwt = false
+
+[functions.ganap-create-checkout]
+verify_jwt = true
+
+[functions.ganap-webhook]
+verify_jwt = false

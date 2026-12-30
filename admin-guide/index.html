@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#111a17">
+    <meta name="description" content="Provision and operate a Loop Rental Android phone kiosk.">
+    <title>Phone Rental Kiosk — Setup &amp; Admin Guide</title>
+    <link rel="stylesheet" href="./styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.11.1/styles/github-dark.min.css">
+    <script defer src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.11.1/highlight.min.js"></script>
+    <script defer src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.11.1/languages/bash.min.js"></script>
+    <script defer src="./script.js"></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header class="site-header">
+      <nav class="nav-shell" aria-label="Main navigation">
+        <a class="brand" href="#top" aria-label="Loop Rental setup guide home">
+          <span class="brand-mark" aria-hidden="true">L</span>
+          <span>Loop <span class="brand-light">Rental</span></span>
+        </a>
+        <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">
+          <span class="visually-hidden">Toggle navigation</span>
+          <span aria-hidden="true">☰</span>
+        </button>
+        <div class="nav-links" id="site-nav">
+          <a href="#prerequisites">Prerequisites</a>
+          <a href="#setup">Setup</a>
+          <a href="#controls">Controls</a>
+          <a href="./debugging.html">Debugging</a>
+          <a class="nav-cta" href="../dist/Loop-Rental-Kiosk.apk">Download app</a>
+        </div>
+      </nav>
+    </header>
+
+    <main id="main">
+      <section class="hero section-shell" id="top">
+        <div class="hero-copy">
+          <p class="eyebrow">PHONE RENTAL · DEVICE OWNER GUIDE</p>
+          <h1>A dependable kiosk starts with a careful setup.</h1>
+          <p class="hero-intro">Provision a dedicated Android phone, keep the rental experience focused, and know how to recover the device before you put it into service.</p>
+          <div class="hero-actions">
+            <a class="button button-primary" href="../dist/Loop-Rental-Kiosk.apk">Download app <span aria-hidden="true">↓</span></a>
+            <a class="button button-quiet" href="#setup">View setup guide <span aria-hidden="true">→</span></a>
+            <a class="button button-quiet" href="./debugging.html">Debugging &amp; setup <span aria-hidden="true">↗</span></a>
+          </div>
+          <p class="hero-note">Device Owner mode is intended for a dedicated kiosk phone, not a personal device.</p>
+        </div>
+        <aside class="hero-card" aria-label="Setup overview">
+          <span class="status-dot" aria-hidden="true"></span>
+          <p class="card-kicker">SETUP CHECKLIST</p>
+          <h2>Prepare once. Verify before every rental.</h2>
+          <ul class="check-list">
+            <li><span aria-hidden="true">01</span> Reset and prepare the phone</li>
+            <li><span aria-hidden="true">02</span> Enroll Loop Rental as Device Owner</li>
+            <li><span aria-hidden="true">03</span> Test kiosk and coin acceptor</li>
+          </ul>
+        </aside>
+      </section>
+
+      <section class="section-shell section-block" id="prerequisites">
+        <div class="section-heading">
+          <p class="eyebrow">BEFORE YOU BEGIN</p>
+          <h2>Prepare a dedicated device</h2>
+          <p>Device Owner enrollment changes how Android is managed. Review these requirements before resetting a phone.</p>
+        </div>
+        <div class="card-grid three">
+          <article class="info-card">
+            <span class="card-number">01</span>
+            <h3>Factory reset</h3>
+            <p>Back up needed data first. Factory reset removes local user data and gives you a clean provisioning state.</p>
+          </article>
+          <article class="info-card">
+            <span class="card-number">02</span>
+            <h3>No accounts or admins</h3>
+            <p>Do not add a Google account or another device administrator before setting the Device Owner.</p>
+          </article>
+          <article class="info-card">
+            <span class="card-number">03</span>
+            <h3>USB debugging</h3>
+            <p>Enable Developer options and USB debugging, install Android Platform Tools, and approve the setup computer.</p>
+          </article>
+        </div>
+        <p class="notice"><strong>Use a dedicated phone.</strong> Device Owner policies can restrict Settings, the lock screen, apps, and system navigation. Test your recovery steps before handing the device to customers.</p>
+      </section>
+
+      <section class="setup-section" id="setup">
+        <div class="section-shell section-block">
+          <div class="section-heading">
+            <p class="eyebrow">PROVISIONING</p>
+            <h2>Step-by-step setup</h2>
+            <p>Keep the phone connected to the setup computer until Android confirms enrollment.</p>
+          </div>
+          <ol class="steps">
+            <li><span class="step-number">1</span><div><h3>Reset and complete initial setup</h3><p>Factory-reset the phone and proceed through setup without adding an account or another administrator.</p></div></li>
+            <li><span class="step-number">2</span><div><h3>Install Loop Rental</h3><p>Install the APK on the freshly prepared phone. Leave USB debugging enabled for the provisioning command.</p></div></li>
+            <li><span class="step-number">3</span><div><h3>Connect and enroll</h3><p>Run <code>adb devices</code>, approve the debugging prompt on the phone, then set the app as Device Owner:</p>
+              <div class="code-card">
+                <div class="code-toolbar"><span>Android Platform Tools</span><button class="copy-button" type="button" aria-label="Copy ADB provisioning commands">Copy</button></div>
+                <pre><code class="language-bash">adb devices
+adb shell dpm set-device-owner com.anonymous.loopphonerentalkiosk/expo.modules.installedapps.KioskDeviceAdminReceiver</code></pre>
+              </div>
+            </div></li>
+            <li><span class="step-number">4</span><div><h3>Secure the kiosk</h3><p>Open Loop Rental, register the owner password, and open Admin settings. Enable the persistent Home launcher and Lock Task kiosk mode for a fully managed customer session.</p></div></li>
+            <li><span class="step-number">5</span><div><h3>Configure and test</h3><p>Select allowed rental apps, set coin-to-time rates, connect the coin acceptor, and test a complete rental—including expiry and owner exit—before deployment.</p></div></li>
+          </ol>
+          <p class="notice"><strong>Provisioning fails?</strong> Stop and check the phone's setup state. An account, another active administrator, or completed provisioning can prevent Device Owner enrollment. Do not try to enroll a personal phone.</p>
+        </div>
+      </section>
+
+      <section class="section-shell section-block" id="controls">
+        <div class="section-heading">
+          <p class="eyebrow">ADMIN SETTINGS</p>
+          <h2>Know what each control changes</h2>
+          <p>Controls are available only when Android confirms Loop Rental is Device Owner. Enable only the policies your operation needs.</p>
+        </div>
+        <div class="card-grid two">
+          <article class="control-card"><span class="control-icon">⌂</span><h3>Set as default launcher</h3><p>Sets Loop Rental as Android's persistent Home app. This helps return the device to the kiosk after boot or when Home is pressed.</p></article>
+          <article class="control-card"><span class="control-icon">▣</span><h3>Enable kiosk / Lock Task</h3><p>Allow-lists Loop Rental and the enabled rental apps, then enters Android Lock Task. Rental expiry returns to the kiosk without unenrolling the device.</p></article>
+          <article class="control-card"><span class="control-icon">↻</span><h3>Auto-start on boot</h3><p>Enables the boot receiver to launch Loop Rental after Android starts. Background launch rules vary by device; the persistent Home setting is the preferred fallback.</p></article>
+          <article class="control-card"><span class="control-icon">◇</span><h3>Required permissions</h3><p>Grants only the Bluetooth runtime permissions the coin acceptor needs. Camera, phone, account, and broad storage access are not required by this kiosk.</p></article>
+          <article class="control-card"><span class="control-icon">▤</span><h3>System display policies</h3><p>Status/navigation bar controls use Android Device Owner policy and immersive UI. Keyguard, camera, Settings visibility, and screen capture can also be controlled; test each before production.</p></article>
+          <article class="control-card"><span class="control-icon">!</span><h3>Exit kiosk (owner password)</h3><p>Authenticates the owner, stops Lock Task, and restores app-managed restrictions. It does not remove Device Owner enrollment. Protect the password and use the device's reset or management workflow for full unenrollment.</p></article>
+        </div>
+      </section>
+
+      <section class="exit-section" id="admin-exit">
+        <div class="section-shell exit-callout">
+          <div><p class="eyebrow">RECOVERY FLOW</p><h2>Keep a safe way back in.</h2><p>Use Admin settings and confirm the owner password to exit kiosk mode. The app restores its system policies and keeps its Device Owner enrollment intact.</p></div>
+          <div class="exit-steps" aria-label="Kiosk exit steps"><span>Open Admin</span><span aria-hidden="true">→</span><span>Confirm owner password</span><span aria-hidden="true">→</span><span>Restore and maintain</span></div>
+        </div>
+      </section>
+
+      <section class="section-shell section-block" id="troubleshooting">
+        <div class="section-heading">
+          <p class="eyebrow">HELP</p>
+          <h2>Troubleshooting</h2>
+          <p>Resolve provisioning and startup problems before reopening the kiosk.</p>
+        </div>
+        <div class="accordion">
+          <details><summary><code>dpm set-device-owner</code> reports a provisioning error</summary><p>Confirm the device was factory-reset, no account or other administrator was added, the APK is installed, and the computer is authorized in <code>adb devices</code>. Android may reject enrollment if initial setup is already complete.</p></details>
+          <details><summary>The device says it already has accounts</summary><p>Device Owner provisioning is intended for a clean, dedicated device. Back up needed data, factory-reset the phone, and retry before adding accounts. Do not remove accounts from a personal phone just to force kiosk enrollment.</p></details>
+          <details><summary>The kiosk does not open after boot</summary><p>Check that Auto-start on boot is enabled, then set Loop Rental as the persistent Home launcher. Android manufacturers may restrict background activity launches; the Home launcher is the more reliable supported route.</p></details>
+          <details><summary>Lock Task or a system control is unavailable</summary><p>Check the Admin device-owner status and confirm Android accepted enrollment. Some policies depend on OS version or manufacturer behavior. Turn off the affected policy from Admin before maintenance, and keep a tested owner-password exit path.</p></details>
+          <details><summary>The coin acceptor cannot connect</summary><p>Grant the required Bluetooth access in Admin, verify Bluetooth is enabled, and check that the ESP32 is powered and advertising. Confirm its pulse-to-coin mapping matches the rates configured in Loop Rental.</p></details>
+        </div>
+      </section>
+
+      <section class="faq-section" id="faq">
+        <div class="section-shell section-block">
+          <div class="section-heading">
+            <p class="eyebrow">COMMON QUESTIONS</p>
+            <h2>Frequently asked questions</h2>
+          </div>
+          <div class="faq-grid">
+            <article><h3>How do I remove Device Owner?</h3><p>The in-app exit restores the kiosk's restrictions but intentionally keeps Device Owner enrollment. A factory reset is the supported full removal path for this setup; back up data first.</p></article>
+            <article><h3>Can I deploy to multiple phones?</h3><p>Yes. Prepare each dedicated phone separately. For managed fleets, ask your Android Enterprise/EMM provider about QR enrollment and organization-specific provisioning rather than repeating manual ADB setup.</p></article>
+            <article><h3>Does Device Owner include remote management?</h3><p>No. Device Owner enables local Android management policies; it does not provide a remote-management service. Use a trusted EMM if you need remote inventory, policy rollout, or support.</p></article>
+            <article><h3>Can I update the app without reinstalling?</h3><p>The Admin updater can download a compatible signed APK and hand it to Android's package installer. Android still requires its installation confirmation; updates must use the same signing key.</p></article>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="section-shell footer-inner">
+        <a class="brand" href="#top"><span class="brand-mark" aria-hidden="true">L</span><span>Loop <span class="brand-light">Rental</span></span></a>
+        <p>Administrator setup guide · <span id="last-updated">Last updated: 2026-10-21</span></p>
+        <span>Contact your device administrator for support</span>
+      </div>
+      <p class="footer-disclaimer">Android behavior can vary by manufacturer and OS version. Verify kiosk policies on the target phone before use.</p>
+    </footer>
+  </body>
+</html>

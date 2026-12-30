@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#123d65">
+    <link rel="icon" type="image/png" href="./favicon.png">
+    <title>Distributor application — Loop Rental</title>
+    <link rel="stylesheet" href="./styles.css">
+    <script defer src="./config.js"></script>
+    <script defer src="./site.js"></script>
+  </head>
+  <body class="form-page">
+    <header class="topbar">
+      <nav class="nav container" aria-label="Main navigation">
+        <a class="wordmark" href="./index.html"><img class="wordmark-icon" src="./app-icon.png" alt=""><span>loop<span class="wordmark-light">rental</span></span></a>
+        <a class="text-link nav-back" href="./index.html">← Back to Loop Rental</a>
+      </nav>
+    </header>
+    <main class="form-main container">
+      <div class="form-intro">
+        <p class="eyebrow">DISTRIBUTOR NETWORK</p>
+        <h1>Let’s grow rentals<br>in your market.</h1>
+        <p>Apply for distributor access. Our team reviews each application before enabling license purchases and the distributor portal.</p>
+        <div class="approval-note"><span class="approval-check">✓</span><span><b>Approval comes first</b><small>Your application stays private until an administrator reviews it.</small></span></div>
+      </div>
+      <form class="form-card" id="register-form">
+        <div class="form-card-heading"><span class="eyebrow">YOUR APPLICATION</span><h2>Tell us about your business</h2><p>Fields marked * are required.</p></div>
+        <label>Contact name *<input name="contactName" autocomplete="name" required maxlength="120"></label>
+        <label>Business name *<input name="companyName" autocomplete="organization" required maxlength="160"></label>
+        <div class="form-row"><label>Work email *<input name="email" type="email" autocomplete="email" required maxlength="254"></label><label>Phone number *<input name="phone" type="tel" autocomplete="tel" required maxlength="40"></label></div>
+        <div class="form-row"><label>Country or region *<input name="country" autocomplete="country-name" required maxlength="100"></label><label>Business website <input name="website" type="url" autocomplete="url" maxlength="240" placeholder="https://"></label></div>
+        <label>Create password *<input name="password" type="password" autocomplete="new-password" required minlength="10" maxlength="128"><small>Use at least 10 characters.</small></label>
+        <p class="form-message" id="form-message" role="status" aria-live="polite"></p>
+        <button class="button form-submit" type="submit">Submit distributor application <span aria-hidden="true">→</span></button>
+        <p class="form-footnote">Already applied? <a href="./portal.html">Sign in to check your status</a>.</p>
+      </form>
+    </main>
+    <footer class="container form-footer"><span>© <span data-year></span> Loop Rental</span><a href="../admin-guide/index.html">Operator setup guide</a></footer>
+  </body>
+</html>

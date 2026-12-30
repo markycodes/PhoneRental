@@ -1,0 +1,5 @@
+<resources>
+  <string name="kiosk_device_admin_label">Loop Rental Kiosk</string>
+  <string name="kiosk_device_admin_description">Manages this dedicated phone for kiosk rental sessions.</string>
+  <string name="rental_timer_fgs_subtype">Shows the active rental countdown over approved customer apps and returns the device to the kiosk when rental time expires.</string>
+</resources>

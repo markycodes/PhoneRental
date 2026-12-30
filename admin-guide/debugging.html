@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#111a17">
+    <meta name="description" content="USB debugging, ADB troubleshooting, and guarded one-click Device Owner setup for Loop Rental.">
+    <title>USB Debugging &amp; Device Setup — Loop Rental</title>
+    <link rel="stylesheet" href="./styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.11.1/styles/github-dark.min.css">
+    <script defer src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.11.1/highlight.min.js"></script>
+    <script defer src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.11.1/languages/bash.min.js"></script>
+    <script defer src="./script.js"></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header class="site-header">
+      <nav class="nav-shell" aria-label="Main navigation">
+        <a class="brand" href="./index.html#top" aria-label="Loop Rental setup guide home">
+          <span class="brand-mark" aria-hidden="true">L</span>
+          <span>Loop <span class="brand-light">Rental</span></span>
+        </a>
+        <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">
+          <span class="visually-hidden">Toggle navigation</span>
+          <span aria-hidden="true">☰</span>
+        </button>
+        <div class="nav-links" id="site-nav">
+          <a href="./index.html#prerequisites">Prerequisites</a>
+          <a href="./index.html#setup">Setup guide</a>
+          <a href="#debugging">USB debugging</a>
+          <a href="#troubleshooting">Troubleshooting</a>
+          <a class="nav-cta" href="./index.html">Back to guide</a>
+        </div>
+      </nav>
+    </header>
+
+    <main id="main">
+      <section class="hero section-shell" id="top">
+        <div class="hero-copy">
+          <p class="eyebrow">ADMIN TOOLS · ANDROID ADB</p>
+          <h1>Connect, verify, and provision with care.</h1>
+          <p class="hero-intro">This guide helps you turn on USB debugging, confirm the right phone is connected, and set Loop Rental as Device Owner using a guarded Windows script.</p>
+          <div class="hero-actions">
+            <a class="button button-primary" href="./set-device-owner.bat" download="Loop-Rental-Set-Device-Owner.bat">Download one-click setup <span aria-hidden="true">↓</span></a>
+            <a class="button button-quiet" href="#debugging">Debugging instructions <span aria-hidden="true">→</span></a>
+          </div>
+          <p class="hero-note">The browser downloads the script; Windows requires you to run it and confirm the device-owner change.</p>
+        </div>
+        <aside class="hero-card" aria-label="Important device-owner setup warning">
+          <span class="status-dot" aria-hidden="true"></span>
+          <p class="card-kicker">BEFORE YOU PROVISION</p>
+          <h2>Use only a prepared, dedicated kiosk phone.</h2>
+          <ul class="check-list">
+            <li><span aria-hidden="true">01</span> Back up data and factory-reset</li>
+            <li><span aria-hidden="true">02</span> Do not add accounts or admins</li>
+            <li><span aria-hidden="true">03</span> Install the app and authorize ADB</li>
+          </ul>
+        </aside>
+      </section>
+
+      <section class="section-shell section-block" id="debugging">
+        <div class="section-heading">
+          <p class="eyebrow">USB DEBUGGING</p>
+          <h2>Prepare the phone and computer</h2>
+          <p>ADB is Android's developer tool for communicating with a device over USB. Keep it enabled only as long as your setup process requires.</p>
+        </div>
+        <ol class="steps debugging-steps">
+          <li><span class="step-number">1</span><div><h3>Install Android Platform Tools</h3><p>Download Platform Tools from the <a href="https://developer.android.com/tools/releases/platform-tools" target="_blank" rel="noopener noreferrer">official Android developer site</a>. Extract the folder and open a terminal there, or add its location to your Windows PATH.</p></div></li>
+          <li><span class="step-number">2</span><div><h3>Enable Developer options</h3><p>On the phone, open Settings → About phone and tap Build number seven times. Enter the screen-lock PIN if Android asks.</p></div></li>
+          <li><span class="step-number">3</span><div><h3>Turn on USB debugging</h3><p>Open Settings → System → Developer options and enable USB debugging. Menu names vary by Android manufacturer. Connect the phone with a data-capable USB cable.</p></div></li>
+          <li><span class="step-number">4</span><div><h3>Authorize this computer</h3><p>On the phone, accept the “Allow USB debugging?” prompt. Select “Always allow from this computer” only if this is your trusted setup machine.</p></div></li>
+        </ol>
+        <div class="code-card">
+          <div class="code-toolbar"><span>Check the ADB connection</span><button class="copy-button" type="button" aria-label="Copy ADB connection check command">Copy</button></div>
+          <pre><code class="language-bash">adb devices</code></pre>
+        </div>
+        <p class="notice"><strong>Expected:</strong> one device serial followed by <code>device</code>. If the status is <code>unauthorized</code>, unlock the phone and accept the debugging prompt. Do not proceed if more than one device is attached.</p>
+      </section>
+
+      <section class="setup-section" id="provision">
+        <div class="section-shell section-block">
+          <div class="section-heading">
+            <p class="eyebrow">DEVICE OWNER PROVISIONING</p>
+            <h2>Set Loop Rental as Device Owner</h2>
+            <p>Device Owner enrollment gives the kiosk app powerful management controls. The target device must be clean and dedicated to kiosk use.</p>
+          </div>
+          <div class="provision-layout">
+            <div class="provision-copy">
+              <h3>Guarded Windows setup</h3>
+              <p>Download the script, connect one authorized phone, then run the downloaded <code>.bat</code> file. It checks ADB, device count and authorization, and whether Loop Rental is installed. It asks before running the provisioning command.</p>
+              <a class="button button-primary" href="./set-device-owner.bat" download="Loop-Rental-Set-Device-Owner.bat">Download setup script <span aria-hidden="true">↓</span></a>
+              <p class="small-print">The website itself cannot execute ADB. After downloading, open the script on the Windows setup computer and confirm its prompt. Do not run a script from an untrusted source.</p>
+            </div>
+            <div class="provision-checklist">
+              <h3>Script preflight checks</h3>
+              <ul class="check-list">
+                <li><span aria-hidden="true">✓</span> ADB is installed and available</li>
+                <li><span aria-hidden="true">✓</span> Exactly one phone is authorized</li>
+                <li><span aria-hidden="true">✓</span> Loop Rental is installed</li>
+                <li><span aria-hidden="true">✓</span> Owner action requires confirmation</li>
+              </ul>
+            </div>
+          </div>
+          <p class="notice"><strong>Important:</strong> Do not run this on your personal phone. Device Owner provisioning may fail if Android setup is complete, accounts exist, or another administrator is active. The script will not factory-reset the device; back up data and reset it yourself before beginning.</p>
+        </div>
+      </section>
+
+      <section class="section-shell section-block" id="troubleshooting">
+        <div class="section-heading">
+          <p class="eyebrow">ADB HELP</p>
+          <h2>Debug common connection problems</h2>
+          <p>Fix the connection first. The provisioning command cannot work until ADB reports one authorized device.</p>
+        </div>
+        <div class="accordion">
+          <details><summary>“adb is not recognized” or ADB is not found</summary><p>Install Android Platform Tools from the official Android developer site. Open Command Prompt in the extracted <code>platform-tools</code> folder, or add that folder to PATH and reopen the terminal.</p></details>
+          <details><summary>The device status is “unauthorized”</summary><p>Unlock the phone and accept the USB debugging authorization dialog. If no prompt appears, unplug and reconnect, choose a data-transfer USB mode, then use Developer options → Revoke USB debugging authorizations and reconnect.</p></details>
+          <details><summary>No devices appear</summary><p>Try a data-capable cable and another USB port. Unlock the phone, check its USB connection mode, and confirm the computer's Android USB driver is installed if required by the manufacturer.</p></details>
+          <details><summary>The setup script says multiple devices are connected</summary><p>Disconnect other Android devices and emulators, then run <code>adb devices</code> again. The guarded script proceeds only when exactly one authorized device is visible.</p></details>
+          <details><summary>Android refuses Device Owner provisioning</summary><p>Read the full ADB error. Verify Loop Rental is installed and that the phone was factory-reset, set up without accounts, and has no other active device administrator. If the device is already provisioned, stop and reset a dedicated kiosk phone before retrying.</p></details>
+          <details><summary>The command succeeds but the kiosk is not locked</summary><p>Open Loop Rental, register the owner password, then enable the persistent Home launcher and Lock Task kiosk mode in Admin. Device Owner enrollment alone does not switch on every kiosk policy.</p></details>
+        </div>
+      </section>
+
+      <section class="exit-section">
+        <div class="section-shell exit-callout">
+          <div><p class="eyebrow">NEXT STEP</p><h2>Finish setup inside Loop Rental.</h2><p>After enrollment, open Admin settings, enable the Home launcher and Lock Task, then test the owner-password exit and rental flow.</p></div>
+          <a class="button button-primary" href="./index.html#setup">Open full setup guide <span aria-hidden="true">→</span></a>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="section-shell footer-inner">
+        <a class="brand" href="./index.html#top"><span class="brand-mark" aria-hidden="true">L</span><span>Loop <span class="brand-light">Rental</span></span></a>
+        <p>USB debugging &amp; Device Owner provisioning</p>
+        <a href="./index.html">Administrator guide</a>
+      </div>
+      <p class="footer-disclaimer">Android behavior can vary by manufacturer and OS version. Verify kiosk policies on the target phone before use.</p>
+    </footer>
+  </body>
+</html>
